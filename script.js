@@ -1,21 +1,64 @@
-const questions = [
-  {
-    question: "Quel langage est utilisé pour styliser une page web ?",
-    options: ["HTML", "CSS", "JavaScript", "Python"],
-    answer: "CSS"
-  },
-  {
-    question: "React est une bibliothèque développée par ?",
-    options: ["Google", "Facebook", "Microsoft", "Amazon"],
-    answer: "Facebook"
-  },
-  {
-    question: "Quel langage est principalement utilisé côté serveur ?",
-    options: ["PHP", "CSS", "HTML", "Photoshop"],
-    answer: "PHP"
-  }
-];
+// Banque de questions en français
+const questionBank = {
+  sport: [
+    { question: "Combien de joueurs dans une équipe de football ?", options: ["9", "10", "11", "12"], answer: "11" },
+    { question: "Qui a remporté la Coupe du Monde 2018 ?", options: ["Allemagne", "France", "Brésil", "Argentine"], answer: "France" },
+    { question: "Combien de minutes dure un match de football ?", options: ["60", "90", "100", "120"], answer: "90" },
+    { question: "Quel pays a inventé le judo ?", options: ["Chine", "Japon", "Corée", "Thaïlande"], answer: "Japon" },
+    { question: "Combien de joueurs dans une équipe de basket ?", options: ["4", "5", "6", "7"], answer: "5" },
+    // ... ajoute 15 autres questions sport
+  ],
+  math: [
+    { question: "Résultat de 12 x 12 ?", options: ["124", "144", "122", "132"], answer: "144" },
+    { question: "Quelle est la racine carrée de 81 ?", options: ["7", "8", "9", "10"], answer: "9" },
+    { question: "Résultat de 7 + 8 ?", options: ["14", "15", "16", "17"], answer: "15" },
+    { question: "Résultat de 100 / 25 ?", options: ["2", "3", "4", "5"], answer: "4" },
+    { question: "Résultat de 2^5 ?", options: ["16", "32", "64", "128"], answer: "32" },
+    // ... ajoute 15 autres questions math
+  ],
+  science: [
+    { question: "Quel est l’élément chimique O ?", options: ["Or", "Oxygène", "Osmium", "Ozone"], answer: "Oxygène" },
+    { question: "Planète la plus proche du Soleil ?", options: ["Mars", "Venus", "Mercure", "Terre"], answer: "Mercure" },
+    // ... 18 autres questions science
+  ],
+  histoire: [
+    { question: "En quelle année a eu lieu la Révolution française ?", options: ["1789", "1804", "1776", "1914"], answer: "1789" },
+    { question: "Qui était Napoléon Bonaparte ?", options: ["Un roi", "Un empereur", "Un président", "Un philosophe"], answer: "Un empereur" },
+    // ... 18 autres questions histoire
+  ],
+  geographie: [
+    { question: "Capitale de Madagascar ?", options: ["Antananarivo", "Majunga", "Fianarantsoa", "Tamatave"], answer: "Antananarivo" },
+    { question: "Plus grand désert du monde ?", options: ["Sahara", "Gobi", "Kalahari", "Arctique"], answer: "Sahara" },
+    // ... 18 autres questions géographie
+  ],
+  musique: [
+    { question: "Qui est surnommé le Roi de la Pop ?", options: ["Elvis Presley", "Michael Jackson", "Prince", "Madonna"], answer: "Michael Jackson" },
+    { question: "Instrument avec 6 cordes ?", options: ["Violon", "Guitare", "Basse", "Ukulélé"], answer: "Guitare" },
+    // ... 18 autres questions musique
+  ],
+  cinema: [
+    { question: "Qui a réalisé Titanic ?", options: ["Steven Spielberg", "James Cameron", "Ridley Scott", "Peter Jackson"], answer: "James Cameron" },
+    { question: "Film avec Harry Potter ?", options: ["Le Seigneur des Anneaux", "Harry Potter", "Star Wars", "Matrix"], answer: "Harry Potter" },
+    // ... 18 autres questions cinéma
+  ],
+  technologie: [
+    { question: "Langage utilisé pour le web ?", options: ["Python", "JavaScript", "C++", "Java"], answer: "JavaScript" },
+    { question: "Entreprise qui développe Windows ?", options: ["Apple", "Microsoft", "Google", "IBM"], answer: "Microsoft" },
+    // ... 18 autres questions technologie
+  ],
+  culture: [
+    { question: "Quelle est la langue la plus parlée au monde ?", options: ["Anglais", "Espagnol", "Mandarin", "Hindi"], answer: "Mandarin" },
+    { question: "Jeu de société avec 64 cases ?", options: ["Échecs", "Dames", "Monopoly", "Scrabble"], answer: "Échecs" },
+    // ... 18 autres questions culture
+  ],
+  litterature: [
+    { question: "Qui a écrit Les Misérables ?", options: ["Victor Hugo", "Molière", "Balzac", "Zola"], answer: "Victor Hugo" },
+    { question: "Auteur de Roméo et Juliette ?", options: ["Shakespeare", "Hugo", "Goethe", "Corneille"], answer: "Shakespeare" },
+    // ... 18 autres questions littérature
+  ]
+};
 
+let questions = [];
 let current = 0;
 let score = 0;
 let timer;
@@ -31,6 +74,16 @@ const progressEl = document.getElementById("progress");
 const timerEl = document.getElementById("timer");
 const restartBtn = document.getElementById("restart-btn");
 const progressBar = document.getElementById("progress-bar");
+const themeSelect = document.getElementById("theme-select");
+
+function startQuiz(theme) {
+  questions = questionBank[theme];
+  current = 0;
+  score = 0;
+  themeSelect.classList.add("hidden");
+  quizEl.classList.remove("hidden");
+  loadQuestion();
+}
 
 function loadQuestion() {
   clearInterval(timer);
@@ -78,7 +131,7 @@ function startTimer() {
     timerEl.textContent = `Temps restant : ${timeLeft}s`;
     if (timeLeft <= 0) {
       clearInterval(timer);
-      nextBtn.click(); // passe à la question suivante automatiquement
+      nextBtn.click();
     }
   }, 1000);
 }
@@ -103,11 +156,6 @@ function showResult() {
 }
 
 restartBtn.addEventListener("click", () => {
-  current = 0;
-  score = 0;
-  quizEl.classList.remove("hidden");
   resultEl.classList.add("hidden");
-  loadQuestion();
+  themeSelect.classList.remove("hidden");
 });
-
-loadQuestion();

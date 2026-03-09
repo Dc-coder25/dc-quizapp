@@ -8,7 +8,26 @@
 </head>
 <body>
   <div class="quiz-container">
-    <div id="quiz">
+    
+    <!-- Choix du thème -->
+    <div id="theme-select">
+      <h2>Choisissez un thème</h2>
+      <div class="options">
+        <button class="btn" onclick="startQuiz('sport')">Sport</button>
+        <button class="btn" onclick="startQuiz('math')">Math</button>
+        <button class="btn" onclick="startQuiz('science')">Science</button>
+        <button class="btn" onclick="startQuiz('histoire')">Histoire</button>
+        <button class="btn" onclick="startQuiz('geographie')">Géographie</button>
+        <button class="btn" onclick="startQuiz('musique')">Musique</button>
+        <button class="btn" onclick="startQuiz('cinema')">Cinéma</button>
+        <button class="btn" onclick="startQuiz('technologie')">Technologie</button>
+        <button class="btn" onclick="startQuiz('culture')">Culture générale</button>
+        <button class="btn" onclick="startQuiz('litterature')">Littérature</button>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div id="quiz" class="hidden">
       <h2 id="question">Question ici</h2>
       <div id="options" class="options"></div>
       
@@ -24,6 +43,7 @@
       </div>
     </div>
 
+    <!-- Résultat -->
     <div id="result" class="hidden">
       <h2>Quiz terminé 🎉</h2>
       <p id="score"></p>
