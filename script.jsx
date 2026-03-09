@@ -28,7 +28,26 @@ const scoreEl = document.getElementById("score");
 const progressEl = document.getElementById("progress");
 const restartBtn = document.getElementById("restart-btn");
 
+let timer;
+const timerEl = document.createElement("div");
+timerEl.id = "timer";
+document.querySelector(".quiz-footer").prepend(timerEl);
+
+function startTimer() {
+  let timeLeft = 15;
+  timerEl.textContent = `Temps restant : ${timeLeft}s`;
+  timer = setInterval(() => {
+    timeLeft--;
+    timerEl.textContent = `Temps restant : ${timeLeft}s`;
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      nextBtn.click(); // passe à la question suivante automatiquement
+    }
+  }, 1000);
+}
+
 function loadQuestion() {
+  clearInterval(timer);
   const q = questions[current];
   questionEl.textContent = q.question;
   optionsEl.innerHTML = "";
@@ -40,6 +59,7 @@ function loadQuestion() {
     optionsEl.appendChild(btn);
   });
   progressEl.textContent = `Question ${current + 1} / ${questions.length}`;
+  startTimer();
 }
 
 function checkAnswer(button, answer) {
@@ -66,6 +86,7 @@ function showResult() {
   quizEl.classList.add("hidden");
   resultEl.classList.remove("hidden");
   scoreEl.textContent = `Votre score : ${score} / ${questions.length} (${Math.round((score/questions.length)*100)}%)`;
+  localStorage.setItem("lastScore", score);
 }
 
 restartBtn.addEventListener("click", () => {
