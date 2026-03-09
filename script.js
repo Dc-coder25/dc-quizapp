@@ -18,6 +18,8 @@ const questions = [
 
 let current = 0;
 let score = 0;
+let timer;
+const timeLimit = 15;
 
 const questionEl = document.getElementById("question");
 const optionsEl = document.getElementById("options");
@@ -26,25 +28,9 @@ const resultEl = document.getElementById("result");
 const quizEl = document.getElementById("quiz");
 const scoreEl = document.getElementById("score");
 const progressEl = document.getElementById("progress");
+const timerEl = document.getElementById("timer");
 const restartBtn = document.getElementById("restart-btn");
-
-let timer;
-const timerEl = document.createElement("div");
-timerEl.id = "timer";
-document.querySelector(".quiz-footer").prepend(timerEl);
-
-function startTimer() {
-  let timeLeft = 15;
-  timerEl.textContent = `Temps restant : ${timeLeft}s`;
-  timer = setInterval(() => {
-    timeLeft--;
-    timerEl.textContent = `Temps restant : ${timeLeft}s`;
-    if (timeLeft <= 0) {
-      clearInterval(timer);
-      nextBtn.click(); // passe à la question suivante automatiquement
-    }
-  }, 1000);
-}
+const progressBar = document.getElementById("progress-bar");
 
 function loadQuestion() {
   clearInterval(timer);
@@ -59,6 +45,7 @@ function loadQuestion() {
     optionsEl.appendChild(btn);
   });
   progressEl.textContent = `Question ${current + 1} / ${questions.length}`;
+  updateProgressBar();
   startTimer();
 }
 
@@ -71,6 +58,7 @@ function checkAnswer(button, answer) {
     button.classList.add("wrong");
   }
   Array.from(optionsEl.children).forEach(btn => btn.disabled = true);
+  clearInterval(timer);
 }
 
 nextBtn.addEventListener("click", () => {
@@ -82,11 +70,36 @@ nextBtn.addEventListener("click", () => {
   }
 });
 
+function startTimer() {
+  let timeLeft = timeLimit;
+  timerEl.textContent = `Temps restant : ${timeLeft}s`;
+  timer = setInterval(() => {
+    timeLeft--;
+    timerEl.textContent = `Temps restant : ${timeLeft}s`;
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      nextBtn.click(); // passe à la question suivante automatiquement
+    }
+  }, 1000);
+}
+
+function updateProgressBar() {
+  const progressPercent = ((current) / questions.length) * 100;
+  progressBar.style.width = `${progressPercent}%`;
+}
+
 function showResult() {
   quizEl.classList.add("hidden");
   resultEl.classList.remove("hidden");
-  scoreEl.textContent = `Votre score : ${score} / ${questions.length} (${Math.round((score/questions.length)*100)}%)`;
-  localStorage.setItem("lastScore", score);
+  const percentage = Math.round((score / questions.length) * 100);
+  let feedback = "";
+  if (percentage === 100) feedback = "Excellent 👑";
+  else if (percentage >= 70) feedback = "Bien joué 👍";
+  else if (percentage >= 40) feedback = "Pas mal 😉";
+  else feedback = "Peut mieux faire 💡";
+
+  scoreEl.textContent = `Votre score : ${score} / ${questions.length} (${percentage}%) - ${feedback}`;
+  localStorage.setItem("lastScore", percentage);
 }
 
 restartBtn.addEventListener("click", () => {

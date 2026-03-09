@@ -67,3 +67,25 @@ h2 {
   font-size: 0.9rem;
   opacity: 0.8;
 }
+
+#timer {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #facc15;
+}
+
+.progress-container {
+  background: #334155;
+  border-radius: 4px;
+  height: 8px;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.progress-bar {
+  background: #06b6d4;
+  height: 8px;
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
